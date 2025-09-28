@@ -147,3 +147,18 @@ document.getElementById("menuToggle").addEventListener("click", () => {
     cart.classList.toggle("hidden");
     document.body.classList.toggle("cart-open", !cart.classList.contains("hidden"));
 });
+
+
+function placeOrder() {
+    if (cart.length === 0) {
+        document.getElementById('joke').innerHTML = 
+            `Der Warenkorb ist leer. Bitte füge Gerichte hinzu!`;
+        return;
+    }
+    cart = [];
+    renderCart();
+    document.getElementById("cart").classList.add("hidden");
+    document.body.classList.remove("cart-open");
+    document.getElementById('joke').innerHTML = 
+        `Vielen Dank für deine Testbestellung! Der Warenkorb wurde geleert.`;
+}
