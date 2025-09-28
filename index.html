@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestell App</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/basket.css">
+    <link rel="icon" type="image/png" href="img/Favicon/favicon-16x16.png">
+</head>
+<body>
+    <header>
+        <div class="content-maxwidth">
+            <img class="headerimg" src="img/Logo/Logo.png" alt="Unser Logo">
+            <button id="menuToggle" class="hamburger">☰</button>
+        </div>
+    </header>
+
+    <main id="content" class="content-maxwidth">
+        <!-- Gerichte -->
+        <div id="dishListWrapper">
+            <section class="headlineandtitle">
+                <div class="headline"></div>
+                <div class="headlineandstars">
+                    <h1>Genusswelt Europa</h1>
+                    <p class="howgoodweare">Bewertung (3,9 von 5 Sternen)</p>
+                </div>
+            </section>
+            <div id="dishList"></div>
+
+            <!-- Beilagen -->
+            <section class="specialrequests">
+                <h2>Beilagen:</h2>
+                <input type="text" id="sideDishInput" placeholder="Beilagen hinzufügen...">
+                <button id="saveSideDishBtn" class="specialrequestsbutton">Speichern</button>
+                <p id="savedSideDish">Noch keine Beilage gespeichert.</p>
+            </section>
+        </div>
+
+        <!-- Warenkorb -->
+        <section id="cart" class="hidden">
+            <div class="cart-header">
+                <h2>Warenkorb</h2>
+            </div>
+            <div id="cartItems"></div>
+            <p id="cartDelivery">Lieferkosten: 5,00 €</p>
+            <p id="cartTotal" class="cart-total">Gesamt: 0,00 €</p>
+            <button id="checkoutBtn" class="paybutton" onclick="youcantpayjoke()">Bezahlen</button>
+            <div id="joke"></div>
+        </section>
+    </main>
+
+    <footer>
+        Genusswelt Europa | Kontakt:
+        <a class="footer-link" href="tel:+4915908600791">+49 1590 8600 791</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

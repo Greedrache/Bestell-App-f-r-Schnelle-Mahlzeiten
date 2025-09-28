@@ -1,0 +1,4 @@
+1. Footer soll immer unten sein //fertig
+2. Responsive //fertig
+3. Wenn Warenkorb offen dann andere Elemente eingerückt 
+4. Basket design // fertig

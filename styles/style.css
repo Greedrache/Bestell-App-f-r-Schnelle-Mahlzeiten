@@ -1,0 +1,279 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+header {
+    background-color: #ff8008;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.content-maxwidth {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.headerimg {
+    height: auto;
+    width: 150px;
+    margin: 10px;
+}
+
+.hamburger {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+main {
+    flex: 1;
+    margin-top: 80px;
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.headline {
+    width: 100%;
+    height: 400px;
+    background-image: url("../img/vielegerichte.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+#dishListWrapper {
+    flex: 1;
+    padding: 10px;
+    box-sizing: border-box;
+    transition: margin-right 0.3s ease;
+}
+
+body.cart-open #dishListWrapper {
+    margin-right: 320px;
+}
+
+.dish {
+    border: 1px solid #ebebeb;
+    padding: 10px;
+    margin: 10px 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.dish:hover {
+    background-color: #fee5cd;
+}
+
+.dish-price {
+    color: #ff8008;
+}
+
+.plus-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: white;
+    background-color: #ff8008;
+    border: 1px solid #ebebeb;
+    cursor: pointer;
+}
+
+#cart {
+    position: fixed;
+    right: 0;
+    top: 80px;
+    width: 300px;
+    height: calc(100% - 80px);
+    background: #f9f9f9;
+    border-left: 1px solid #ddd;
+    padding: 15px;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 1001;
+}
+
+#cart.hidden {
+    transform: translateX(100%);
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: column;
+    margin: 8px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.basket-button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background-color: #fffcf8;
+    color: #ff8008;
+    cursor: pointer;
+    padding: 0;
+}
+
+.basket-button:hover {
+    background-color: #e46f00;
+    color: white;
+}
+
+.cart-total {
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.specialrequests {
+    margin: 20px 0;
+    padding: 10px;
+    border: 1px solid #ebebeb;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    background-color: #fff0e6;
+}
+
+.specialrequestsbutton {
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+footer {
+    background-color: #3d3d3d;
+    color: white;
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    transition: margin-right 0.3s ease;
+    width: 100%;
+}
+
+body.cart-open footer {
+    margin-right: 320px;
+}
+
+.footer-link {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: #ff8008;
+}
+
+.howgoodweare {
+    color: #ff8008;
+}
+
+@media (max-width: 1024px) {
+    main {
+        padding: 5px;
+    }
+
+    #cart {
+        width: 250px;
+        padding: 10px;
+    }
+
+    .plus-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    body.cart-open #dishListWrapper {
+        margin-right: 0;
+    }
+
+    body.cart-open footer {
+        margin-right: 0;
+    }
+
+    #cart {
+        position: fixed;
+        width: 100%;
+        bottom: 0;
+        left: 0;
+        height: 50%;
+        border-left: none;
+        border-top: 1px solid #ddd;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+        z-index: 2000;
+    }
+
+    body.cart-open #cart {
+        transform: translateY(0);
+    }
+
+    #dishListWrapper {
+        padding: 0;
+    }
+
+    .plus-btn {
+        top: 5px;
+        right: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dish {
+        padding: 8px;
+    }
+
+    .basket-button {
+        width: 25px;
+        height: 25px;
+    }
+
+    .specialrequestsbutton {
+        width: 100%;
+    }
+}
